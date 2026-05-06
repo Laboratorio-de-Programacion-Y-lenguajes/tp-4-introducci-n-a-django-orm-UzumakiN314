@@ -1,6 +1,8 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/mZttlvBE)
+[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=23828640)
 # TP 4 · Introducción a Django ORM y Persistencia
 
-**Stack**: Python 3.13+, Django 5.1+, SQLite, Django ORM, Django `unittest`, Git/GitHub Classroom  
+**Stack**: Python 3.13+, Django 5.1+, SQLite, Django ORM, Django `unittest`, Git/GitHub Classroom
 **Entrega**: Repositorio de GitHub Classroom con autograding (GitHub Actions) — push a `main`.
 
 ---
@@ -230,6 +232,7 @@ Al hacer push a `main`, GitHub Actions:
 
 1. Completá `catalogo/models.py` (Autor, Categoria, Libro, Prestamo + métodos)
 2. Corré `python manage.py makemigrations && python manage.py migrate`
+# Se aprovecha para hacer un commit :D
 3. Corré `python manage.py test catalogo.tests.test_models` y verificá que pasan
 4. Completá `catalogo/queries.py` (las 4 funciones)
 5. Corré `python manage.py test catalogo.tests.test_queries`
