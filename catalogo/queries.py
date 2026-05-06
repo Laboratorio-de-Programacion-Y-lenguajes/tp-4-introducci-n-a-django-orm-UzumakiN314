@@ -6,6 +6,8 @@ from .models import Autor, Libro
 
 
 def libros_por_categoria(nombre_categoria: str):
+    return Libro.objects.filter(categorias__nombre=nombre_categoria)
+
     """
     Devuelve un QuerySet de Libros que pertenecen a la categoría indicada.
 
@@ -27,6 +29,7 @@ def libros_por_categoria(nombre_categoria: str):
 
 
 def autores_con_mas_de_n_libros(n: int):
+    return Autor.objects.annotate(cantidad_libros=Count("libro")).filter(cantidad_libros__gt=n)
     """
     Devuelve un QuerySet de Autores que tienen más de n libros en el catálogo.
 
@@ -49,6 +52,11 @@ def autores_con_mas_de_n_libros(n: int):
 
 
 def libros_sin_disponibilidad():
+    from django.db.models import F
+    return Libro.objects.annotate(
+        activos=Count("prestamo", filter=Q(prestamo__fecha_devolucion__isnull=True))
+    ).filter(activos=F("cantidad_total"))
+
     """
     Devuelve un QuerySet de Libros donde no hay copias disponibles.
     (prestamos_activos == cantidad_total)
@@ -69,6 +77,8 @@ def libros_sin_disponibilidad():
 
 
 def top_n_libros_mas_prestados(n: int):
+    return Libro.objects.annotate(total_prestamos=Count("prestamo")).order_by("-total_prestamos")[:n]
+
     """
     Devuelve los N libros con más préstamos (en total, sin importar si están activos).
 
@@ -82,5 +92,5 @@ def top_n_libros_mas_prestados(n: int):
         Libro.objects.annotate(total_prestamos=Count("prestamo"))
                      .order_by("-total_prestamos")[:n]
     """
-    # TODO: implementar con annotate + order_by + slicing
+    # TODO: implementar con annotate + order_by + slicing (o sea, dame los primeros n resultados de la consulta ordenada)
     raise NotImplementedError
