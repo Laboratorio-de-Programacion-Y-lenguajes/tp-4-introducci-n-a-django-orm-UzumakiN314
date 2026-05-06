@@ -130,7 +130,7 @@ class Prestamo(models.Model):
     #
     # Preguntas guía:
     # ¿Por qué usamos CASCADE (ES HISTORIAL)aquí y PROTECT (ES ENTIDAD PRINICPAL) en Libro→Autor?
-    # ¿Qué valor por defecto tendría sentido para fecha_prestamo? (automatizacion, yas.)
+    # ¿Qué valor por defecto tendría sentido para fecha_prestamo? ()
     # Tip: podés usar default=timezone.now (AUTOMATIZACION :p ) si querés fecha automática,
     #      o dejarlo sin default para que el test lo defina explícitamente.
 

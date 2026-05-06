@@ -72,25 +72,9 @@ def libros_sin_disponibilidad():
             activos=Count("prestamo", filter=Q(prestamo__fecha_devolucion__isnull=True))
         ).filter(activos=models.F("cantidad_total"))
     """
-    # TODO: implementar con annotate + F expression + filter
     raise NotImplementedError
 
 
 def top_n_libros_mas_prestados(n: int):
     return Libro.objects.annotate(total_prestamos=Count("prestamo")).order_by("-total_prestamos")[:n]
-
-    """
-    Devuelve los N libros con más préstamos (en total, sin importar si están activos).
-
-    Args:
-        n: cantidad de libros a retornar
-
-    Returns:
-        QuerySet[Libro] con hasta n elementos, ordenados de más a menos prestados.
-
-    Pista:
-        Libro.objects.annotate(total_prestamos=Count("prestamo"))
-                     .order_by("-total_prestamos")[:n]
-    """
-    # TODO: implementar con annotate + order_by + slicing (o sea, dame los primeros n resultados de la consulta ordenada)
     raise NotImplementedError
